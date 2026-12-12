@@ -18,6 +18,8 @@ def layout(title,description,body,prefix='',kind='home',url='',js=True):
     nav='''<header class="topbar"><div class="shell top-inner"><a class="brand" href="%sindex.html" aria-label="返回网站首页"><span class="brand-mark">◉</span><span>THREADS<span class="brand-sub"> / INCOME LAB</span></span></a><nav class="desktop-nav" aria-label="主导航"><a href="%sindex.html#paths">变现方式</a><a href="%shandbook.html">完整教程</a><a href="%slab.html">转化实验室</a><a href="%splan.html">30 天行动</a></nav><div class="top-actions"><a class="nav-website" target="_blank" rel="noopener noreferrer" href="https://metaver.vip/">Andy 官网 ↗</a><button class="btn btn-primary btn-mini js-copy" data-copy="AIPMAndy" aria-label="复制微信号 AIPMAndy">微信咨询 <span>↗</span></button><button class="mobile-toggle" aria-label="展开菜单" aria-expanded="false">☰</button></div></div><div class="mobile-nav" id="mobile-menu"><a href="%sindex.html#paths">变现方式</a><a href="%shandbook.html">完整教程</a><a href="%slab.html">转化实验室</a><a href="%splan.html">30 天行动</a></div></header>''' % ((prefix,)*9)
     footer='''<footer class="footer"><div class="shell"><div class="footer-main"><div><span class="eyebrow">BUILD YOUR OWN INCOME SYSTEM</span><h2>把浏览量，变成可验证的生意。</h2><p>免费开源教程，不承诺收益。由 AI酋长Andy 整理，平台规则请以原始来源为准。</p></div><div class="footer-actions"><a class="btn btn-white" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">查看服务与陪跑 ↗</a><button class="btn btn-outline js-copy" data-copy="AIPMAndy">复制微信 AIPMAndy</button></div></div><div class="footer-bottom"><span>© 2026 Andy · MIT License · Last reviewed %s</span><div><a href="%shandbook.html">知识库</a><a href="%sindex.html#sources">依据与更新</a><a href="https://github.com/AIPMAndy/threads-income-handbook" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">metaver.vip</a></div></div></div></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>'''%(TODAY,prefix,prefix)
     head='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d1a"><meta name="author" content="AI酋长Andy"><meta name="robots" content="index,follow,max-image-preview:large"><title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:type" content="website"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%sassets/social-preview.png"><meta property="og:url" content="%s"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/AIPMAndy#person","name":"AI酋长Andy","alternateName":["AI Chief Andy","Andy Liu","AIPMAndy"],"url":"https://metaver.vip/","sameAs":["https://x.com/AIPMAndy","https://github.com/AIPMAndy","https://metaver.vip/","https://t.me/AIPMAndy","https://www.threads.com/@andyaipm","https://www.youtube.com/channel/UCo3Uq_DFHKFQxX2vLqEZ8mw","https://space.bilibili.com/100287319","https://www.xiaohongshu.com/user/profile/578dd31382ec3924141f799e","https://aipmandy.github.io/"],"jobTitle":"流量 AI 联合创始人、星觉 AI 创始人","description":"AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）：流量 AI 联合创始人、星觉 AI 创始人。"},{"@type":"WebSite","@id":"https://aipmandy.github.io/threads-income-handbook/#website","url":"https://aipmandy.github.io/threads-income-handbook/","name":"Threads 赚钱实战指南","description":"Threads 怎么赚钱？AI酋长Andy 写的免费开源中文指南：24 章教程、6 条商业路径、24 份模板、30 天实践计划，覆盖内容定位、客户转化与交付。收入计算均为假设。","inLanguage":"zh-CN","author":{"@id":"https://github.com/AIPMAndy#person"},"publisher":{"@id":"https://github.com/AIPMAndy#person"}}]}</script><link rel="icon" type="image/svg+xml" href="%sassets/favicon.svg"><link rel="stylesheet" href="%sassets/style.css"><script defer src="%sassets/app.js"></script></head><body class="page-%s"><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="ambient ambient-c"></div><div class="page-grid"></div><a class="skip-link" href="#main">跳转至正文</a>%s'''%(e(title),e(description),e(canon),e(title),e(description),e(BASE),e(canon),prefix,prefix,prefix,kind,nav)
+    if kind=='home' and not url:
+        head=head.partition('</head>')[0].replace('assets/social-preview.png','assets/practice-card.png')+(ROOT/'src/head.html').read_text(encoding='utf-8')+'</head><body class="page-home">'
     return head+body+footer+'</body></html>'
 
 def chapter_nav(prefix='../', active=None):
@@ -44,32 +46,7 @@ def home():
     faqs=''.join(f'<details><summary>{e(q)}<span>+</span></summary><p>{e(a)}</p></details>' for q,a in FAQ[:12])
     plans=[('01','建立最小交易闭环','定位、服务、主页与收款测试','day1'),('02','发布第一轮 10 条内容','方法、故事、反例和服务说明','day2'),('03','验证精准需求','记录真实咨询，补齐交付与报价','day3'),('04','完成数据复盘','据漏斗判断坚持、调整或停止','day4')]
     plan_html=''.join(f'''<label class="plan-item"><input type="checkbox" data-plan="{id}"><span class="plan-num">{n}</span><span><strong>{t}</strong><small>{d}</small></span><span class="plan-check">✓</span></label>''' for n,t,d,id in plans)
-    body=f'''<main id="main"><section class="hero shell" aria-labelledby="hero-title">
-  <div class="hero-left">
-    <div class="ed-kicker">A FIELD GUIDE FOR INDEPENDENT CREATORS / NO. 03</div>
-    <h1 id="hero-title">先有客户。<br><span class="hero-accent">再谈流量。</span></h1>
-    <p class="ed-hero-lead">在 Threads 上发内容，最后是谁给你付钱？</p>
-    <p class="ed-hero-desc">24 章免费教程。从定位、写作、有效互动，到服务、数字产品与业务复盘。只讲可以执行和验证的事。</p>
-    <div class="ed-hero-actions">
-      <a class="btn btn-primary" href="handbook.html">开始阅读 24 章 ↗</a>
-      <a class="btn btn-outline" href="lab.html">打开转化实验室 ↗</a>
-    </div>
-    <div class="ed-proof"><span><b>24</b> 章教程</span><span><b>06</b> 条变现路径</span><span><b>30</b> 天行动清单</span></div>
-  </div>
-  <aside class="ed-feature hero-visual" aria-label="Threads 内容商业化的三项判断">
-    <div class="ed-feature-head"><span>THE INDEPENDENT JOURNAL</span><span>ISSUE / 03</span></div>
-    <div>
-      <div class="ed-feature-large" style="font-size:clamp(36px,4vw,63px);letter-spacing:-.075em;line-height:1.13;margin:30px 0">被看见，<br>然后被需要。</div>
-      <p class="ed-feature-caption">读者看完一条帖子后，应该知道什么？</p>
-      <div class="ed-feature-list">
-        <div class="ed-feature-row"><small>01</small><span>你解决什么具体问题</span><em>定位</em></div>
-        <div class="ed-feature-row"><small>02</small><span>为什么应该相信你</span><em>证据</em></div>
-        <div class="ed-feature-row"><small>03</small><span>需要帮助时去哪找你</span><em>行动</em></div>
-      </div>
-    </div>
-    <p class="ed-feature-note">平台浏览量不等于收入。所有案例、资格、价格和业务结果，均须独立验证。</p>
-  </aside>
-</section>
+    body=(ROOT/'src/practice.html').read_text(encoding='utf-8')+f'''
 <section class="credibility shell"><div><b>先把事实讲清楚</b><p>Threads 历史创作者奖金计划已终止。平台开放广告业务，不等于每个作者按浏览量获得分成。</p></div><a href="#sources">查看平台和监管来源 ↗</a></section>
 <section class="lab-promo shell glass"><div class="lab-promo-copy"><span class="eyebrow">NEW / THE CONVERSION WORKBENCH</span><h2>你的账号卡在哪一步？<br><span>30 秒做一次漏斗诊断。</span></h2><p>用真实的汇总数据判断瓶颈，再生成服务卡和下一步行动。全部在本地计算，不要求交出客户隐私。</p></div><a href="lab.html" class="btn btn-primary">进入免费实验室 <span>↗</span></a><div class="lab-orb" aria-hidden="true"></div></section>
 <section class="section shell" id="paths"><div class="section-header"><div><div class="eyebrow">01 / MONETIZATION MAP</div><h2>六条变现路径。<br><span>选一条，先跑通。</span></h2></div><p>这六条路径指向不同的付款方、交付模式和时间成本。新手优先选自己已经能交付的能力。</p></div><div class="route-grid">{paths}</div></section>
@@ -78,8 +55,8 @@ def home():
 <section class="section shell split-section" id="sprint"><div class="split-title"><div class="eyebrow">04 / THE FIRST 30 DAYS</div><h2>30 天验证计划。<br><span>不承诺 30 天变现。</span></h2><p>每一阶段都有具体产物。完成打勾会只保存在当前浏览器，不需要登录。</p><a class="inline-link" href="guide/content-calendar.html">打开每天详细动作 ↗</a></div><div class="plan-panel glass"><div class="plan-head"><b>YOUR EXECUTION CHECKLIST</b><span id="plan-count">0 / 4 COMPLETED</span></div>{plan_html}<div class="plan-progress"><span id="plan-bar"></span></div><p>结果不足以成交时，不要自责，检查“需求→信任→报价→交付”的具体断点。</p></div></section>
 <section class="section shell" id="toolkit"><div class="section-header"><div><div class="eyebrow">05 / COPY · ADAPT · TEST</div><h2>把模板拿走。<br><span>事实自己补上。</span></h2></div><p>所有方括号均为待填字段。禁止拿虚构故事、收入或客户反馈填空。</p></div><div class="template-filter" aria-label="筛选模板"><button class="filter active" data-template-filter="全部">全部</button><button class="filter" data-template-filter="观点">观点</button><button class="filter" data-template-filter="经验">经验</button><button class="filter" data-template-filter="清单">清单</button><button class="filter" data-template-filter="互动">互动</button><button class="filter" data-template-filter="转化">转化</button></div><div class="template-grid" id="template-grid">{templates}</div><a class="inline-link more-templates" href="templates.html">打开全部 24 份可复制模板 ↗</a></section>
 <section class="section shell" id="faq"><div class="section-header"><div><div class="eyebrow">06 / COMMON QUESTIONS</div><h2>关键问题。<br><span>不讲玄学。</span></h2></div></div><div class="faq-list">{faqs}</div><a class="inline-link" href="faq.html">查看全部 {len(FAQ)} 个问答 ↗</a></section>
-<section class="section shell" id="sources"><div class="section-header"><div><div class="eyebrow">07 / VERIFIED REFERENCES</div><h2>参考依据。<br><span>有出处，才有可信度。</span></h2></div><p>政策、接口与功能可能变动。官方资料标记 OFFICIAL，媒体报道标记 REPORT。最近人工审阅：{TODAY}。</p></div>{source_list()}<p class="source-note">本项目与 Meta、Threads、Instagram 没有关联或官方背书。展示名称只用于说明平台功能。</p></section></main>'''
-    return layout('Threads 赚钱保姆级攻略 2026｜从零起号到真实成交 - AI酋长Andy','24 章 Threads 实战手册：账号定位、发帖与精准互动、咨询、数字产品、联盟营销、商单、B2B 获客及成本测算。来源可查、不承诺收益。',body)
+<section class="section shell" id="sources"><div class="section-header"><div><div class="eyebrow">07 / VERIFIED REFERENCES</div><h2>参考依据。<br><span>有出处，才有可信度。</span></h2></div><p>政策、接口与功能可能变动。官方资料标记 OFFICIAL，媒体报道标记 REPORT。最近人工审阅：{TODAY}。</p></div>{source_list()}<p class="source-note">本项目与 Meta、Threads、Instagram 没有关联或官方背书。展示名称只用于说明平台功能。</p></section></div></main>'''
+    return layout('Threads 创作与变现手册｜从第一条回复到真实咨询 · Andy','对同一条留言练习三种回复，了解读者需求。附 24 章教程、模板、转化实验室与 30 天行动清单。',body)
 
 def handbook():
     cards=''.join(f'''<a class="handbook-card glass" data-search="{e(c['title']+' '+c['summary']+' '+c['category'])}" href="guide/{e(c['slug'])}.html"><div><span>{e(c['category'])}</span><span>{e(c['mins'])} MIN</span></div><h2>{e(c['title'])}</h2><p>{e(c['summary'])}</p><span class="handbook-card-foot">进入阅读 <span>↗</span></span></a>''' for c in CHAPTERS)
