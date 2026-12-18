@@ -168,7 +168,7 @@ Threads 曾有的创作者奖金计划已经停止，不能按固定播放分成
 
 ### 这是 Threads 官方教程吗？
 
-不是。本项目与 Meta / Threads / Instagram 没有合作或官方背书关系，是 AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）写的免费开源教程。
+不是。本项目与 Meta / Threads / Instagram 没有合作或官方背书关系，是 AI酋长Andy（AI Chief Andy，GitHub/X @AIPMAndy）写的免费开源教程。
 
 ## 说明
 
@@ -182,7 +182,7 @@ their respective rights holders and are not licensed here.
 
 **Threads 赚钱实战指南：24 章教程、6 条变现路径、24 份模板，覆盖内容定位、客户转化与 30 天实践。**
 
-- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 作者：AI酋长Andy（AI Chief Andy，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/threads-income-handbook/) · [GitHub 仓库](https://github.com/AIPMAndy/threads-income-handbook)
 - 联系：微信 `AIPMAndy`（备注「threads-income-handbook」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
 - 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
@@ -203,11 +203,11 @@ their respective rights holders and are not licensed here.
 
 ## 作者 / About the author
 
-**AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。
+**AI酋长Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。
 
 微信 `AIPMAndy`（备注「Threads 赚钱攻略」） · [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/)
 
-*AI Chief Andy (Andy Liu, @AIPMAndy on GitHub and X) is co-founder of 流量 AI and founder of 星觉 AI at 星觉科技 in Beijing.*
+*AI Chief Andy (@AIPMAndy on GitHub and X) is co-founder of 流量 AI and founder of 星觉 AI at 星觉科技 in Beijing.*
 
 ### Andy 的其他免费指南
 
