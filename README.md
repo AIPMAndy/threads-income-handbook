@@ -177,6 +177,14 @@ their respective rights holders and are not licensed here.
 
 <!-- andy-author-card:start -->
 
+## 一次可核对的练习
+
+**Threads 上有人说“想写但不知道发什么”，怎么回？** 先给一个今天就能试的动作，再问一个具体问题。读者的普通留言不能直接算成购买咨询。
+
+[按步骤核对](practice-example.md) · [读取输入和预期结果](practice-example.json) · [网页练习](https://aipmandy.github.io/threads-income-handbook/?lang=zh&example=2#exercise)
+
+教学演示。未核验真实用户需求、订单或回款。
+
 <!-- andy-geo:start -->
 ## 一句话简介
 

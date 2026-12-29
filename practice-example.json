@@ -1,0 +1,57 @@
+{
+  "format": "worked-example/v1",
+  "guide": "threads-income-handbook",
+  "canonical": "https://aipmandy.github.io/threads-income-handbook/#worked-example",
+  "type": "teaching_example",
+  "authentication": false,
+  "read_only": true,
+  "question": "Threads 上有人说“想写但不知道发什么”，怎么回？",
+  "answer": "先给一个今天就能试的动作，再问一个具体问题。读者的普通留言不能直接算成购买咨询。",
+  "inputs": {
+    "comment": "no_topic",
+    "choice": 2
+  },
+  "expected_output": {
+    "reply_elements": [
+      "one_real_question",
+      "one_tried_step",
+      "one_follow_up"
+    ],
+    "purchase_request": false,
+    "sent": false
+  },
+  "steps": "在模拟评论区选“给个例子”。读者只说不知道写什么，没有提出购买请求。",
+  "result": "可回复“记下昨天被问到的一个问题，配上你实际用过的一步。你最近被问到什么？”",
+  "on_error": "如果对方还没说清困难，先问卡在选题还是发布。不要代发回复或转入私信。",
+  "next_step": "按对话章节对照三种回法，记录对方是否主动提出具体需求。",
+  "evidence_boundary": "教学演示。未核验真实用户需求、订单或回款。",
+  "source_review": "2026-12-29",
+  "action": "https://aipmandy.github.io/threads-income-handbook/?lang=zh&example=2#exercise",
+  "markdown": "https://aipmandy.github.io/threads-income-handbook/practice-example.md",
+  "sources": [
+    {
+      "title": "从留言到需求",
+      "title_en": "Dialogue chapter",
+      "url": "https://aipmandy.github.io/threads-income-handbook/guide/dialogue.html"
+    },
+    {
+      "title": "转化练习室",
+      "title_en": "Conversion lab",
+      "url": "https://aipmandy.github.io/threads-income-handbook/lab.html"
+    },
+    {
+      "title": "手册原文",
+      "title_en": "Full handbook",
+      "url": "https://aipmandy.github.io/threads-income-handbook/HANDBOOK.md"
+    }
+  ],
+  "en": {
+    "question": "How can I help a Threads reader who wants to write but has no topic?",
+    "answer": "Offer one small action and ask a specific follow-up. A general reply does not establish buying intent.",
+    "steps": "Choose Give an example. The simulated reader has no topic and has not asked to buy anything.",
+    "result": "Try “Write down a question from yesterday and add one step you tried. What came up this week?”",
+    "on_error": "If the obstacle is unclear, ask whether it is choosing a topic or publishing. Do not post or message anyone.",
+    "next_step": "Compare the three reply styles in the dialogue chapter and look for an explicit need.",
+    "evidence_boundary": "Teaching example. No verified customer demand, order or payment."
+  }
+}

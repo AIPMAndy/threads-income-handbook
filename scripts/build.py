@@ -120,7 +120,7 @@ def run(check=False):
     for i,c in enumerate(CHAPTERS):files[f'guide/{c["slug"]}.html']=chapter_page(c,i)
     files['404.html']=layout('页面未找到｜Threads 赚钱保姆级攻略','该页面不存在，请返回教程首页。','<main id="main" class="shell error-page"><div class="eyebrow">404 / PAGE NOT FOUND</div><h1>这条路暂时走不通。</h1><p>内容可能已移动。回到教程首页，继续从能验证的事情开始。</p><a class="btn btn-primary" href="index.html">返回教程首页 ↗</a></main>',kind='error',url='404.html')
     urls=['']+['handbook.html','templates.html','faq.html','lab.html','plan.html']+[f'guide/{c["slug"]}.html' for c in CHAPTERS]
-    files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n'
+    files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{"2026-12-29" if u=='' else TODAY}</lastmod></url>\n' for u in urls)+'</urlset>\n'
     files['robots.txt']='User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n'
     # Full offline Markdown copies keep the source useful even before Pages is enabled.
     md=['# Threads 赚钱保姆级攻略 · 2026','', '> 24 章实操 · 6 条变现路线 · 免费开源 · 不承诺收益','', '**作者：AI酋长Andy｜微信：AIPMAndy｜官网：https://metaver.vip/**','', '最后核验：2026-10-24。具体政策以原始链接为准。','']
